@@ -12,14 +12,13 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Calculadora de Combustível',
+      
       theme: ThemeData(
         // This is the theme of your application.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
 
       home: Scaffold(
-        appBar: AppBar(title: const Text('Calculadora de Combustível')),
         body: const MyForm(),
       ),
     );
@@ -36,7 +35,7 @@ class MyForm extends StatefulWidget {
 class _MyFormState extends State<MyForm> {
   final myController = TextEditingController();
   final myController2 = TextEditingController();
-  String resultado = '';
+  String resultado = 'Esperando resultado...';
 
   @override
   void dispose() {
@@ -65,9 +64,19 @@ class _MyFormState extends State<MyForm> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        title: Text('Calculadora de Combustivel', style: TextStyle(color: Colors.white),),
+        backgroundColor: Colors.deepPurple[200],
+        centerTitle: true,
+        leading: Icon(Icons.menu, color: Colors.white,),
+        elevation: 8,
+        shadowColor: Colors.black,
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 8, vertical: 16),
         child: Column(
+          //mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
               'Preço da gasolina',
